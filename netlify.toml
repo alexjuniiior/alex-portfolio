@@ -1,4 +1,4 @@
-# Portfolio v2: a plain static site (no build step). Netlify publishes /public as is.
+# Static site; Netlify publishes /public as is.
 [build]
   publish = "public"
   command = ""
