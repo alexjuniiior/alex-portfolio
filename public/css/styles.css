@@ -945,7 +945,7 @@ html.about-open { overflow: hidden; }
 
   .case__media::after { transition: opacity 1.1s cubic-bezier(.45, 0, .25, 1); }
   .case__bg { transition: transform 1.8s cubic-bezier(.22, 1, .36, 1); }
-  .case__main { transition: opacity 1s cubic-bezier(.45, 0, .25, 1), transform 1.4s cubic-bezier(.22, 1, .36, 1); }
+  .case__main { transition: opacity .55s cubic-bezier(.45, 0, .25, 1), transform .85s cubic-bezier(.22, 1, .36, 1); }
   .projects__sub { font-size: 18px; }
   .case { padding: 20px 0; }
   .case__head { align-items: flex-start; }
