@@ -969,29 +969,18 @@
     if (!window.ScrollTrigger) return;
     var cases = document.querySelectorAll('[data-case]');
     if (!cases.length) return;
-    var mouseMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
-    var phoneMQ = window.matchMedia('(max-width: 760px)');
     function scrollMode() {
-      return !mouseMQ.matches || phoneMQ.matches;
+      return true;
     }
-    var triggers = [];
     cases.forEach(function(c) {
-      triggers.push(ScrollTrigger.create({
-        trigger: c.querySelector('[data-case-media]'),
-        start: 'center 70%',
-        end: 'center 30%',
+      ScrollTrigger.create({
+        trigger: c,
+        start: 'top center',
+        end: 'bottom center',
         onToggle: function(self) {
-          c.classList.toggle('is-hover', self.isActive && scrollMode());
+          c.classList.toggle('is-hover', self.isActive);
         }
-      }));
-    });
-    function sync() {
-      triggers.forEach(function(t, i) {
-        cases[i].classList.toggle('is-hover', t.isActive && scrollMode());
       });
-    }
-    [ mouseMQ, phoneMQ ].forEach(function(mq) {
-      if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
     });
     var SLIDE_EVERY = 800;
     cases.forEach(function(c, i) {
