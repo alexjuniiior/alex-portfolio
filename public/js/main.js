@@ -973,12 +973,35 @@
       return true;
     }
     cases.forEach(function(c) {
+      var video = c.querySelector('[data-case-video]');
+      if (video) {
+        ScrollTrigger.create({
+          trigger: c,
+          start: 'top bottom+=100%',
+          once: true,
+          onEnter: function() {
+            video.querySelectorAll('source[data-src]').forEach(function(src) {
+              src.src = src.getAttribute('data-src');
+              src.removeAttribute('data-src');
+            });
+            video.load();
+          }
+        });
+      }
       ScrollTrigger.create({
         trigger: c,
         start: 'top center',
         end: 'bottom center',
         onToggle: function(self) {
           c.classList.toggle('is-hover', self.isActive);
+          if (!video || reduceMotion) return;
+          if (self.isActive) {
+            try { video.currentTime = 0; } catch (e) {}
+            var pr = video.play();
+            if (pr && pr.catch) pr.catch(function() {});
+          } else {
+            video.pause();
+          }
         }
       });
     });

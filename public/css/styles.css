@@ -523,6 +523,7 @@ html.cta-on-light .cta-float .button__arrow { filter: invert(1); }
   z-index: 2;
 }
 
+.case__video { display: block; background: #000; object-fit: cover; }
 .case__main--slides { overflow: clip; }
 .case__slide {
   position: absolute;
