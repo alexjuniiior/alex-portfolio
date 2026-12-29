@@ -698,6 +698,7 @@
       backdrop.hidden = false;
       panel.scrollTop = 0;
       root.classList.add('about-open');
+      if (window.sfx) window.sfx('open');
       if (lenis) lenis.stop();
       setInert(true);
       if (!fromHistory && location.hash !== '#about') history.pushState({
@@ -749,6 +750,7 @@
     function close(fromHistory) {
       if (!isOpen) return;
       isOpen = false;
+      if (window.sfx) window.sfx('close');
       if (io) {
         io.disconnect();
         io = null;
@@ -972,7 +974,7 @@
     function scrollMode() {
       return true;
     }
-    cases.forEach(function(c) {
+    cases.forEach(function(c, ci) {
       var video = c.querySelector('[data-case-video]');
       if (video) {
         ScrollTrigger.create({
@@ -994,6 +996,7 @@
         end: 'bottom center',
         onToggle: function(self) {
           c.classList.toggle('is-hover', self.isActive);
+          if (self.isActive && window.sfx) window.sfx('card', ci);
           if (!video || reduceMotion) return;
           if (self.isActive) {
             try { video.currentTime = 0; } catch (e) {}
